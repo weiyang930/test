@@ -1,0 +1,23 @@
+AgentCR_release: split archive (3 parts, ~68 MB each)
+
+Restore (Linux / macOS), with all three parts in one folder:
+
+  cat AgentCR_release.tar.gz.part00 AgentCR_release.tar.gz.part01 AgentCR_release.tar.gz.part02 > AgentCR_release.tar.gz
+  sha256sum -c full.sha256        # macOS: shasum -a 256 -c full.sha256   (optional check)
+  tar -xzf AgentCR_release.tar.gz # -> ./AgentCR_release/
+
+Windows (cmd):
+
+  copy /b AgentCR_release.tar.gz.part00 + AgentCR_release.tar.gz.part01 + AgentCR_release.tar.gz.part02 AgentCR_release.tar.gz
+  tar -xzf AgentCR_release.tar.gz
+
+The parts must be concatenated in this order (00, 01, 02). They are not separate archives:
+a single part cannot be extracted on its own.
+
+SHA-256 of the parts:
+aef0de6ef792ce5c8fe1912f6a673c95e0d4db520a1f1348526c7b11dc9abce4  AgentCR_release.tar.gz.part00
+2170a52e5bcb78298602cd782a28cbf144cf65355cc19621b96a0ef7c89ab4d9  AgentCR_release.tar.gz.part01
+95799703c31eb959541006a77d86d77943d8f8e559cdcd156385e38409033f8b  AgentCR_release.tar.gz.part02
+
+SHA-256 of the reassembled AgentCR_release.tar.gz:
+b83b0451be569b2c0b2b895ba5e61d59a745619b145578cf7fbb8d54e96ae3f9  AgentCR_release.tar.gz
